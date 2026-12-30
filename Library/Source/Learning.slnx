@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Learning/Learning.csproj" />
+  <Project Path="Learning.Tests/Learning.Tests.csproj" />
+  <Folder Name="/Tools/">
+    <Project Path="CodexProbe/CodexProbe.csproj" />
+  </Folder>
+</Solution>

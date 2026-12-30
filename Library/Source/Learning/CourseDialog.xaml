@@ -1,0 +1,39 @@
+<Window x:Class="Learning.CourseDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="450" SizeToContent="Height" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        ResizeMode="NoResize" UseLayoutRounding="True" FontFamily="Noto Sans KR, Malgun Gothic" FontSize="14"
+        Background="{DynamicResource Card}" Foreground="{DynamicResource Ink}">
+    <Window.Resources>
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="Margin" Value="0,7,0,0"/>
+            <Setter Property="Background" Value="{DynamicResource Paper}"/>
+            <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+            <Setter Property="CaretBrush" Value="{DynamicResource Ink}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+        </Style>
+    </Window.Resources>
+    <StackPanel Margin="26,22,26,24">
+        <TextBlock FontSize="22" FontWeight="Bold" Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}"/>
+        <TextBlock x:Name="Hint" Style="{DynamicResource Label}" Margin="0,8,0,18"/>
+        <TextBlock Text="표시 이름" FontWeight="Medium"/>
+        <TextBox x:Name="Display" AutomationProperties.Name="표시 이름" TextChanged="SuggestFolder"/>
+        <TextBlock x:Name="FolderLabel" Text="폴더 이름" Margin="0,18,0,0" FontWeight="Medium"/>
+        <CheckBox x:Name="MoveFolder" Foreground="{DynamicResource Ink}" Margin="0,18,0,0" VerticalContentAlignment="Center"
+                  Content="폴더 이름도 변경" Checked="ToggleFolder" Unchecked="ToggleFolder"/>
+        <TextBox x:Name="Folder" MaxLength="255" AutomationProperties.Name="폴더 이름" TextChanged="UpdatePath"/>
+        <TextBlock x:Name="Preview" Style="{DynamicResource Label}" Margin="0,6,0,0"/>
+        <Border x:Name="Warning" Visibility="Collapsed" Padding="12" Background="{DynamicResource Paper}"
+                CornerRadius="8" Margin="0,14,0,0">
+            <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource Warning}"
+                       Text="폴더를 옮기면 문서 링크와 실습 경로가 끊길 수 있어요. 변경 후 Codex에 과목명과 관련 경로 점검을 요청하세요."/>
+        </Border>
+        <TextBlock x:Name="Error" Margin="0,10,0,0" TextWrapping="Wrap" Foreground="{DynamicResource Warning}"
+                   AutomationProperties.LiveSetting="Assertive"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Style="{DynamicResource Action}" Content="취소" IsCancel="True" Margin="0,0,8,0"/>
+            <Button x:Name="Submit" Style="{DynamicResource Action}" IsDefault="True" Click="Save"
+                    Background="{DynamicResource Accent}" Foreground="{DynamicResource OnAccent}" BorderBrush="{DynamicResource Accent}"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

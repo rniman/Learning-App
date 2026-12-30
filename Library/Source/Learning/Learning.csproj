@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>1.0.1</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <ApplicationIcon>../../Assets/Learning.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Learning.Tests" />
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
+    <EmbeddedResource Include="../../Assets/Default/course.png" LogicalName="Learning.DefaultCover.png" />
+    <None Update="THIRD-PARTY-NOTICES.txt" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- Keep the SDK's ordinary build and publish directories usable on their own. -->
+  <Target Name="InstallLearning" AfterTargets="Publish" Condition="'$(InstallLearning)' == 'true'">
+    <PropertyGroup>
+      <LearningRoot Condition="'$(LearningRoot)' == ''">$(MSBuildProjectDirectory)\..\..\..</LearningRoot>
+      <Launcher>$(IntermediateOutputPath)Learning.launcher.exe</Launcher>
+    </PropertyGroup>
+    <ItemGroup>
+      <!-- Ignore stale files left by an earlier publish in the same output directory. -->
+      <AppFiles Include="@(ResolvedFileToPublish)"
+                Condition="'%(ResolvedFileToPublish.RelativePath)' != 'Learning.exe' and '%(ResolvedFileToPublish.Extension)' != '.pdb'" />
+    </ItemGroup>
+    <!-- The native .NET host resolves the DLL relative to the executable, even after a move. -->
+    <CreateAppHost AppHostSourcePath="$(AppHostSourcePath)"
+                   AppHostDestinationPath="$(Launcher)"
+                   AppBinaryName="Library\App\Learning.dll"
+                   IntermediateAssembly="@(IntermediateAssembly->'%(FullPath)')"
+                   WindowsGraphicalUserInterface="true" />
+    <Copy SourceFiles="@(AppFiles->'$(PublishDir)%(RelativePath)')"
+          DestinationFiles="@(AppFiles->'$(LearningRoot)\Library\App\%(RelativePath)')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(Launcher)" DestinationFiles="$(LearningRoot)\Learning.exe" />
+    <Message Importance="high" Text="Learning installed in $([System.IO.Path]::GetFullPath('$(LearningRoot)'))" />
+  </Target>
+</Project>

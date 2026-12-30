@@ -1,0 +1,25 @@
+# Only ship the four example documents and the sample image.
+/courses/*
+!/courses/Sample/
+/courses/Sample/*
+!/courses/Sample/README.md
+!/courses/Sample/plan.md
+!/courses/Sample/sources.md
+!/courses/Sample/log.md
+/Library/Image/*
+!/Library/Image/Sample.png
+/Library/Data/
+/Library/App/
+/Library/Release/
+/Learning.exe
+
+# Local integrations, IDEs and test outputs
+/.agents/
+/.codex/
+.vs/
+.idea/
+*.user
+*.suo
+*.log
+.env
+.env.*
